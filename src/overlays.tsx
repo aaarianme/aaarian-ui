@@ -43,6 +43,7 @@ export function Modal({
   children,
   footer,
   size = "md",
+  bodyClassName,
 }: {
   open: boolean;
   onClose: () => void;
@@ -51,6 +52,9 @@ export function Modal({
   footer?: ReactNode;
   /** Its width: sm 24rem, md 32rem, lg 42rem, xl 48rem, 2xl 56rem, 3xl 64rem, 4xl 72rem (content beside a side panel), 5xl 80rem (a workspace of its own). */
   size?: ModalSize;
+  /** Classes for the body, merged over its own padding (px-5 py-4): "p-0" for a body that lays
+   *  itself out edge to edge, a background for a tinted one. */
+  bodyClassName?: string;
 }) {
   // Keep the latest onClose out of the effect deps: re-running the effect on every
   // callback identity change would pop/push this modal and scramble the stack order.
@@ -132,7 +136,7 @@ export function Modal({
             </button>
           </div>
         )}
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">{children}</div>
+        <div className={cn("min-h-0 flex-1 overflow-y-auto px-5 py-4", bodyClassName)}>{children}</div>
         {footer && (
           <div className="flex items-center justify-end gap-2 border-t border-black/[0.06] px-5 py-3 dark:border-white/[0.08]">
             {footer}

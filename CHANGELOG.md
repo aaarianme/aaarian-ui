@@ -3,6 +3,36 @@
 @aaarianme/ui's versions: a minor for something new, a patch for a fix, a major when an app has to
 change to keep working. A tag of the version publishes it (README, "Changing it").
 
+## 1.2.0 — 2026-12-08
+
+The pieces every app kept its own copy of, from Scouter's (the newest), so an app imports them
+instead:
+
+- **Lists**: `Group`, a titled card of rows with its fine print under it, and `InfoTip`, an (i)
+  that explains on hover; in `@aaarianme/ui/router`, `Row` and `SubRow`. A `Row` is a link (`to`,
+  `href`), a button (`onClick`) or neither; `controls` puts controls of its own (a Switch, a ⋯ menu)
+  beside a row that's a link or a button, not inside it, so tapping one doesn't open the row; it
+  takes `onContextMenu`, and `wrap` lets its subtitle run onto more lines.
+- **Page header** (router): `PageHeader` — the large title that gives way to a compact bar once it's
+  scrolled under the top bar, with a back link, actions and a sticky bar of its own (`bar`,
+  `barTrailing`); `inlineActions` keeps actions beside a long title, and `fitTitle` shrinks a title
+  to one line. `useResultsTop` and `STUCK_HEADER_PX` bring a list's results back up under it.
+- **Figures**: `Metric` and `MetricStrip` (two to six to a row, values in tabular figures;
+  `compact`, a smaller strip; a cell with `onClick` is a filter, `active` while on; an app's own
+  colour through `toneClassName`), and `StatusDot`.
+- **Forms**: `NumberField` (now with `max` and `className`) and `SaveBar`, the bar that floats up
+  while a form has unsaved changes.
+- **Imagery**: `FallbackImg` (each URL tried in turn, as a `Thumb` does, then the fallback) and
+  `IconTile`, a glyph on a coloured tile (`TILE_TONES`, or `toneClassName`).
+- **Links** (router): `LinkButton`, a link that looks like a `Button`; `buttonClassName` gives a
+  Button's classes to anything else.
+- **Tokens**: `HAIRLINE`, `ROW_HOVER`, `FOCUS_RING`, `DOT`.
+- **Helpers**: `safeHref` (a URL only when it's a web page, so a link read off a scraped page can't
+  run script) and `inertProps` (a hidden part of the page out of reach, React 18's way).
+- **`Modal`'s `bodyClassName`**, for a dialog whose content brings its own padding (`p-0`): a sheet
+  of grouped lists on grey reaches its edges without negative margins that know the Modal's.
+- **react-router 7**: `@aaarianme/ui/router` takes `react-router-dom` 6.28 or 7.
+
 ## 1.1.0 — 2026-10-27
 
 - **`Modal` size `5xl`**: 80rem, for a dialog that's a workspace of its own (Inventory's StockX

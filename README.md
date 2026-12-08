@@ -11,8 +11,8 @@ The design rules — when to use what — are aaarian-infra's `DESIGN.md`.
 
 | Import | What |
 | --- | --- |
-| `@aaarianme/ui` | `Button`, `Card`, `Input`, `Select`, `Textarea`, `Field`, `Badge`, `Switch`, `Checkbox`, `Tabs`, `SearchInput`, `Thumb`, `Table`/`Th`/`Tr`/`Td`, `Pagination`, `StatCard`, `EmptyState`, `Spinner`; `Modal`, `useToast`, `useConfirm`, `OverlayProvider`; `Picker` (the dropdown); `ContextMenu`, `MenuButton`, `MoreMenu`; `AppSwitcher` and the suite's app list; the theme (`initTheme`, `useTheme`, `AppearanceCard`); `configureUi`; `cn` |
-| `@aaarianme/ui/router` | `SettingsTabs`, `SettingsOverview`, `SettingsHealth` and the Settings shell; `useUrlState` — they need `react-router-dom` |
+| `@aaarianme/ui` | `Button`, `Card`, `Input`, `Select`, `Textarea`, `Field`, `NumberField`, `Badge`, `Switch`, `Checkbox`, `Tabs`, `SearchInput`, `Thumb`, `FallbackImg`, `IconTile`, `Table`/`Th`/`Tr`/`Td`, `Pagination`, `StatCard`, `Metric`/`MetricStrip`, `StatusDot`, `Group`, `InfoTip`, `SaveBar`, `EmptyState`, `Spinner`; `Modal`, `useToast`, `useConfirm`, `OverlayProvider`; `Picker` (the dropdown); `ContextMenu`, `MenuButton`, `MoreMenu`; `AppSwitcher` and the suite's app list; the theme (`initTheme`, `useTheme`, `AppearanceCard`); `configureUi`; the tokens (`HAIRLINE`, `ROW_HOVER`, `FOCUS_RING`, `TILE_TONES`, `DOT`); `cn`, `buttonClassName`, `safeHref`, `inertProps` |
+| `@aaarianme/ui/router` | `Row`, `SubRow`, `PageHeader` (`useResultsTop`, `STUCK_HEADER_PX`), `LinkButton`; `SettingsTabs`, `SettingsOverview`, `SettingsHealth` and the Settings shell; `useUrlState` — they need `react-router-dom` 6.28 or 7 |
 | `@aaarianme/ui/date-picker` | `DatePicker` — needs `@daypicker/react` and `date-fns` |
 | `@aaarianme/ui/time-zone` | the suite's time zone (set in Accounts): `suiteTimeZone`, `dayKey`, `zonedParts`, … Imported **first** in `main.tsx`: importing it points the browser's date formatting at the zone |
 | `@aaarianme/ui/tailwind` | the Tailwind preset: Apple's grays and system colours, the font, shadows, `darkMode: "class"`, hover only where there's a mouse, and the `touch:` variant |
@@ -21,7 +21,7 @@ The design rules — when to use what — are aaarian-infra's `DESIGN.md`.
 ## Using it in an app
 
 ```sh
-npm i https://github.com/aaarianme/aaarian-ui/releases/download/v1.0.0/aaarianme-ui-1.0.0.tgz
+npm i https://github.com/aaarianme/aaarian-ui/releases/download/v1.2.0/aaarianme-ui-1.2.0.tgz
 ```
 
 A release's download link is public, so neither this Mac nor the server's Docker builds need a
@@ -66,7 +66,8 @@ initTheme();
   - `tabs` — how `Tabs` looks when a page doesn't say: `"accent"` (default) or `"native"` (iOS);
   - `menuIcon` — `MenuButton`'s `"horizontal"` ⋯ (default) or `"vertical"` ⋮;
   - `thumbFallback` — the glyph a `Thumb` shows when no photo loads (default `ImageOff`);
-  - `photoCandidates` — the photos a `Thumb` tries for what it's given (an app's StockX fallbacks);
+  - `photoCandidates` — the photos a `Thumb` or `FallbackImg` tries for what it's given (an app's
+    StockX fallbacks);
   - `primaryButtonClassName` — classes over a primary `Button` (ACO's AI gradient).
 
 ## Changing it

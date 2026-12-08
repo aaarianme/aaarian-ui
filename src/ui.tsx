@@ -369,32 +369,41 @@ export function ScanStatusBadge({ status }: { status: string }) {
 // ---------------------------------------------------------------------------
 // Button / inputs
 // ---------------------------------------------------------------------------
+type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
+type ButtonSize = "sm" | "md";
+
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "ghost" | "danger";
-  size?: "sm" | "md";
+  variant?: ButtonVariant;
+  size?: ButtonSize;
   loading?: boolean;
 }
 
+const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
+  primary: "bg-brand-500 text-white shadow-sm hover:bg-brand-600 active:bg-brand-700 disabled:bg-brand-300",
+  secondary:
+    "bg-slate-100 text-slate-800 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700",
+  ghost: "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800",
+  danger: "bg-rose-600 text-white shadow-sm hover:bg-rose-700",
+};
+// A touch screen gets a little more height: a fingertip, not a pointer.
+const BUTTON_SIZES: Record<ButtonSize, string> = { sm: "px-3 py-1.5 text-xs touch:py-2 touch:text-[13px]", md: "px-4 py-2 text-sm touch:py-2.5" };
+
+/** A Button's classes, for something else that should look like one (LinkButton: a link). */
+export function buttonClassName({ variant = "primary", size = "md", className }: { variant?: ButtonVariant; size?: ButtonSize; className?: string } = {}): string {
+  return cn(
+    "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900",
+    BUTTON_VARIANTS[variant],
+    variant === "primary" && uiConfig().primaryButtonClassName,
+    BUTTON_SIZES[size],
+    className,
+  );
+}
+
 export function Button({ variant = "primary", size = "md", loading, className, children, disabled, ...rest }: ButtonProps) {
-  const variants: Record<string, string> = {
-    primary: "bg-brand-500 text-white shadow-sm hover:bg-brand-600 active:bg-brand-700 disabled:bg-brand-300",
-    secondary:
-      "bg-slate-100 text-slate-800 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700",
-    ghost: "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800",
-    danger: "bg-rose-600 text-white shadow-sm hover:bg-rose-700",
-  };
-  // A touch screen gets a little more height: a fingertip, not a pointer.
-  const sizes: Record<string, string> = { sm: "px-3 py-1.5 text-xs touch:py-2 touch:text-[13px]", md: "px-4 py-2 text-sm touch:py-2.5" };
   return (
     <button
-      className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900",
-        variants[variant],
-        variant === "primary" && uiConfig().primaryButtonClassName,
-        sizes[size],
-        className,
-      )}
+      className={buttonClassName({ variant, size, className })}
       disabled={disabled || loading}
       {...rest}
     >
