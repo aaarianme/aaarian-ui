@@ -1,7 +1,7 @@
 # @aaarianme/ui
 
 The aaarian.me suite's shared UI kit: the Apple-inspired React components every app is built from
-(Scouter, ACO, Inventory, Tix, Proxies, Notifications, Accounts), the Tailwind preset they share,
+(Scouter, ACO, Inventory, Tix, Proxies, Notifications, MCP Manager, Accounts), the Tailwind preset they share,
 and the CSS classes the components are drawn with. One copy, versioned, instead of a file copied
 into each app.
 

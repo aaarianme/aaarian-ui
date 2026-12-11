@@ -1,5 +1,5 @@
 import { createElement, forwardRef, useEffect, useState, type SVGProps } from "react";
-import { Zap, Boxes, Server, Bell, ShieldCheck, Globe, CodeXml, Ticket, Sparkles, type LucideIcon } from "lucide-react";
+import { Zap, Boxes, Server, Bell, ShieldCheck, Globe, CodeXml, Ticket, Sparkles, Cable, type LucideIcon } from "lucide-react";
 
 // ===========================================================================
 // Service catalog for the cross-app switcher.
@@ -57,6 +57,7 @@ export const SERVICE_ICON: Record<string, LucideIcon> = {
   proxies: Server,
   notifications: Bell,
   agents: Sparkles,
+  mcp: Cable,
   auth: ShieldCheck,
   deploys: CodeXml,
   "aaarian.me": Globe,
@@ -69,6 +70,7 @@ export const SERVICE_ACCENT: Record<string, string> = {
   proxies: "#8BE40E",
   notifications: "#ffc300",
   agents: "#5e5ce6",
+  mcp: "#DDAE7E",
   auth: "#8E8E93",
   deploys: "#2a2e34",
   "aaarian.me": "#1d1d1f",
@@ -76,7 +78,7 @@ export const SERVICE_ACCENT: Record<string, string> = {
 
 // Image-URL icons override the lucide glyph above — hosted centrally on the
 // personal site (aaarian.me/assets) so every app's switcher uses the same mark.
-// These are the drawer's tiles, background and all (Scouter's blue, Proxy Manager's green; ACO's,
+// These are the drawer's tiles, background and all (Scouter's blue, Proxy Manager's green, MCP Manager's tan; ACO's,
 // Inventory's and Tix's white); everywhere else an app shows its mark alone, on nothing.
 export const SERVICE_ICON_URL: Record<string, string> = {
   sneakers: "https://aaarian.me/assets/scouter-icon.png",
@@ -86,6 +88,7 @@ export const SERVICE_ICON_URL: Record<string, string> = {
   proxies: "https://aaarian.me/assets/proxies-tile.png",
   notifications: "https://aaarian.me/assets/notifications-icon.svg",
   agents: "https://aaarian.me/assets/agents-icon.svg",
+  mcp: "https://aaarian.me/assets/mcp-tile.png",
 };
 
 // Each group is one row of the drawer — four across, the room left a grey placeholder; the
@@ -106,6 +109,7 @@ export const BUNDLED_SERVICES: ServiceGroup[] = [
       { key: "proxies", label: "Proxy Manager", host: "proxies.aaarian.me", url: "https://proxies.aaarian.me", description: "Rotating proxy pool + lease API." },
       { key: "notifications", label: "Notifications", host: "notifications.aaarian.me", url: "https://notifications.aaarian.me", description: "Flexible notification dispatch." },
       { key: "agents", label: "Agents", host: "agents.aaarian.me", url: "https://agents.aaarian.me", description: "Small, fast LLM agents the apps call." },
+      { key: "mcp", label: "MCP Manager", host: "mcp.aaarian.me", url: "https://mcp.aaarian.me", description: "The MCP servers Claude connects to." },
     ],
   },
   {

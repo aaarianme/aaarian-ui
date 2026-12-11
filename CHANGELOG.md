@@ -3,6 +3,13 @@
 @aaarianme/ui's versions: a minor for something new, a patch for a fix, a major when an app has to
 change to keep working. A tag of the version publishes it (README, "Changing it").
 
+## 1.3.0 — 2026-12-10
+
+- **MCP Manager in the app drawer**: `mcp`, at mcp.aaarian.me, the fourth of the second row (under
+  Tix) — its tile is its connected-node ring on its tan (`#DDAE7E`,
+  aaarian.me/assets/mcp-tile.png), the Cable glyph its fallback. The bundled catalog matches
+  auth.aaarian.me/services.json again.
+
 ## 1.2.0 — 2026-12-08
 
 The pieces every app kept its own copy of, from Scouter's (the newest), so an app imports them
