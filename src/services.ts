@@ -1,5 +1,5 @@
 import { createElement, forwardRef, useEffect, useState, type SVGProps } from "react";
-import { Zap, Boxes, Server, Bell, ShieldCheck, Globe, CodeXml, Ticket, Sparkles, Cable, type LucideIcon } from "lucide-react";
+import { Zap, Boxes, Server, Bell, ShieldCheck, Globe, CodeXml, Ticket, Sparkles, Cable, Wallet, type LucideIcon } from "lucide-react";
 
 // ===========================================================================
 // Service catalog for the cross-app switcher.
@@ -54,6 +54,7 @@ export const SERVICE_ICON: Record<string, LucideIcon> = {
   retail: HatGlasses,
   inventory: Boxes,
   tix: Ticket,
+  budget: Wallet,
   proxies: Server,
   notifications: Bell,
   agents: Sparkles,
@@ -67,6 +68,7 @@ export const SERVICE_ACCENT: Record<string, string> = {
   retail: "#bf5af2",
   inventory: "#7B61FF",
   tix: "#D90368",
+  budget: "#A15CE0",
   proxies: "#8BE40E",
   notifications: "#ffc300",
   agents: "#5e5ce6",
@@ -79,20 +81,21 @@ export const SERVICE_ACCENT: Record<string, string> = {
 // Image-URL icons override the lucide glyph above — hosted centrally on the
 // personal site (aaarian.me/assets) so every app's switcher uses the same mark.
 // These are the drawer's tiles, background and all (Scouter's blue, Proxy Manager's green, MCP Manager's tan; ACO's,
-// Inventory's and Tix's white); everywhere else an app shows its mark alone, on nothing.
+// Inventory's, Tix's and Budget's white); everywhere else an app shows its mark alone, on nothing.
 export const SERVICE_ICON_URL: Record<string, string> = {
   sneakers: "https://aaarian.me/assets/scouter-icon.png",
   retail: "https://aaarian.me/assets/aco-tile.png",
   inventory: "https://aaarian.me/assets/inventory-tile.png",
   tix: "https://aaarian.me/assets/tix-tile.png",
+  budget: "https://aaarian.me/assets/budget-tile.png",
   proxies: "https://aaarian.me/assets/proxies-tile.png",
   notifications: "https://aaarian.me/assets/notifications-icon.svg",
   agents: "https://aaarian.me/assets/agents-icon.svg",
   mcp: "https://aaarian.me/assets/mcp-tile.png",
 };
 
-// Each group is one row of the drawer — four across, the room left a grey placeholder; the
-// group's name isn't shown.
+// Each group is one row of the drawer — four across (a fifth starts a line under the first), the
+// room left a grey placeholder; the group's name isn't shown.
 export const BUNDLED_SERVICES: ServiceGroup[] = [
   {
     group: "Apps",
@@ -101,6 +104,7 @@ export const BUNDLED_SERVICES: ServiceGroup[] = [
       { key: "sneakers", label: "Scouter", host: "scouter.aaarian.me", url: "https://scouter.aaarian.me", description: "Store prices against StockX, size by size, for resale flips." },
       { key: "inventory", label: "Inventory Manager", host: "inventory.aaarian.me", url: "https://inventory.aaarian.me", description: "What you bought, where it is, and the emails that prove it." },
       { key: "tix", label: "Tix", host: "tix.aaarian.me", url: "https://tix.aaarian.me", description: "Profiles, each with its own proxy and browser tab." },
+      { key: "budget", label: "Budget", host: "budget.aaarian.me", url: "https://budget.aaarian.me", description: "Spending, income, recurring costs and budgets." },
     ],
   },
   {

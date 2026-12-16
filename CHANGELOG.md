@@ -3,6 +3,13 @@
 @aaarianme/ui's versions: a minor for something new, a patch for a fix, a major when an app has to
 change to keep working. A tag of the version publishes it (README, "Changing it").
 
+## 1.4.0 — 2026-12-15
+
+- **Budget in the app drawer**: `budget`, at budget.aaarian.me, the fifth of the Apps row, so it
+  starts a line of its own under ACO — its tile the winged banknote on white
+  (aaarian.me/assets/budget-tile.png), the Wallet glyph on its purple (`#A15CE0`) the fallback. The
+  bundled catalog matches auth.aaarian.me/services.json again.
+
 ## 1.3.0 — 2026-12-10
 
 - **MCP Manager in the app drawer**: `mcp`, at mcp.aaarian.me, the fourth of the second row (under
